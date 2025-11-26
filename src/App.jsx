@@ -28,7 +28,7 @@ export default function App() {
       <div className="container mt-5">
         <TodoForm />
         <TodoList />
-        <TodoFooter stats={stats} />
+        <TodoFooter />
       </div>
     </>
   );
