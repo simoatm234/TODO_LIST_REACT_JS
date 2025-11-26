@@ -2,7 +2,18 @@ import { useRef, useState } from 'react';
 import { api } from '../App/ContextApi';
 
 export default function TodoList() {
-    const { todos, handelDeleteTodo, handelUpdateAction, handelSpeack , } = api();
+    const {
+      todos,
+      handelDeleteTodo,
+      handelUpdateAction,
+      handelSpeack,
+      findTodo,
+      SetShowForm,
+    } = api();
+    const showFormUpdate = (id) => {
+        findTodo(id);
+        SetShowForm(true);
+    }
     console.log('from todo ' ,todos)
   return (
     <div className="container mt-5">
@@ -25,14 +36,14 @@ export default function TodoList() {
                 </tr>
               </thead>
               <tbody>
-                { todos.length === 0 ? (
+                {todos.length === 0 ? (
                   <tr>
                     <td colSpan="5" className="text-center text-muted py-4">
                       Aucune tâche disponible.
                     </td>
                   </tr>
                 ) : (
-                   todos.map((t) => (
+                  todos.map((t) => (
                     <tr key={t.id}>
                       <td scope="row">{t.id}</td>
                       <td>
@@ -45,40 +56,42 @@ export default function TodoList() {
                       <td>
                         <button
                           className="btn btn-sm btn-success me-1"
-                          onClick={() =>  handelUpdateAction(t.id, 'done')}
+                          onClick={() => handelUpdateAction(t.id, 'done')}
                           disabled={t.action?.done}
                         >
                           Terminer
                         </button>
                         <button
                           className="btn btn-sm btn-primary me-1"
-                          onClick={() =>
-                             handelUpdateAction(t.id, 'withing')
-                          }
+                          onClick={() => handelUpdateAction(t.id, 'withing')}
                           disabled={t.action?.withing}
                         >
                           En cours
                         </button>
                         <button
                           className="btn btn-sm btn-warning me-1"
-                          onClick={() =>
-                             handelUpdateAction(t.id, 'cancel')
-                          }
+                          onClick={() => handelUpdateAction(t.id, 'cancel')}
                           disabled={t.action?.cancel}
                         >
                           Annuler
                         </button>
                         <button
                           className="btn btn-sm btn-danger me-1"
-                          onClick={() =>  handelDeleteTodo(t.id)}
+                          onClick={() => handelDeleteTodo(t.id)}
                         >
                           Supprimer
                         </button>
                         <button
-                          className="btn btn-sm btn-info  "
-                          onClick={() =>  handelSpeack(t.id)}
+                          className="btn btn-sm btn-info  me-1 "
+                          onClick={() => handelSpeack(t.id)}
                         >
                           speack
+                        </button>
+                        <button
+                          className="btn btn-sm btn-dark  "
+                          onClick={() => showFormUpdate(t.id)}
+                        >
+                          update todo
                         </button>
                       </td>
                     </tr>

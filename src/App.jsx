@@ -5,29 +5,20 @@ import TodoFooter from './componant/TodoFooter';
 import { useState } from 'react';
 import { api } from './App/ContextApi';
 import NavBar from './componant/NavBar';
+import TodoUpdate from './componant/TodoUpdate';
 
 export default function App() {
-  const {
-    todos,
-    handelAddTodo,
-    handelDeleteTodo,
-    handelUpdateAction,
-    handelSpeack,
-  } = api();
-
-  const stats = {
-    total: todos.length,
-    withing: todos.filter((t) => t.action?.withing).length,
-    done: todos.filter((t) => t.action?.done).length,
-    canceled: todos.filter((t) => t.action?.cancel).length,
-  };
+  const { showForm } = api();
 
   return (
     <>
       <NavBar />
-      <div className="container mt-5">
-        <TodoForm />
-        <TodoList />
+          <div className="container mt-5">
+              {showForm ? <TodoUpdate /> :  <TodoForm />}
+             
+              
+              <TodoList />
+              
         <TodoFooter />
       </div>
     </>

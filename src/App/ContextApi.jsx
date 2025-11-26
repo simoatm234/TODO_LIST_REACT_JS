@@ -4,6 +4,8 @@ export const Api = createContext();
 
 export function ApiProvider({ children }) {
   const [todos, setTodos] = useState(Todos.todos || []);
+  const [showForm, SetShowForm] = useState(false);
+  const [todo, setTodo] = useState({});
   const stats = {
     total: todos.length,
     withing: todos.filter((t) => t.action?.withing).length,
@@ -48,6 +50,19 @@ export function ApiProvider({ children }) {
     const newTodos = todos.filter((t) => t.id !== id);
     setTodos(newTodos);
   };
+const updateTodo = (e, id, data) => {
+  e.preventDefault();
+  setTodos(
+    todos.map((t) =>
+      t.id === id ? { ...t, name: data.name, todo: data.todo } : t
+    )
+  );
+};
+
+  const findTodo = (id) => {
+    const selectedTodo = todos.find((t) => t.id === id);
+    setTodo(selectedTodo);
+  };
 
   const handelUpdateAction = (id, actionType) => {
     setTodos(
@@ -84,6 +99,11 @@ export function ApiProvider({ children }) {
         handelSpeack,
         handelUpdateAction,
         stats,
+        SetShowForm,
+        showForm,
+        todo,
+        findTodo,
+        updateTodo,
       }}
     >
       {children}
