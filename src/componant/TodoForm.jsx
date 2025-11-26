@@ -1,6 +1,8 @@
 import React, { useRef } from 'react'
+import { api } from '../App/ContextApi';
 
-export default function TodoForm(props) {
+export default function TodoForm() {
+    const { handelAddTodo, } = api();
     
     const nameInput = useRef();
     const todoInput = useRef();
@@ -16,7 +18,7 @@ export default function TodoForm(props) {
                     </h4>
                 </div>
                 <div className="card-body">
-                    <form onSubmit={(e) => {props.handelAddTodo(e, nameInput, todoInput)}}>
+                    <form onSubmit={(e) => {handelAddTodo(e, nameInput, todoInput)}}>
                         <div className="mb-3">
                             <label htmlFor="name" className="form-label fw-bold">Nom</label>
                             <input 
